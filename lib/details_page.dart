@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
+import 'models/product.dart';
 
 class DetailsPage extends StatelessWidget {
   final Product product;
+  final void Function(Product)? onAdd;
   
-  DetailsPage({required this.product});
+  DetailsPage({required this.product, this.onAdd});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(product.name),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -36,19 +35,29 @@ class DetailsPage extends StatelessWidget {
               ),
             ),
             SizedBox(height: 40),
-            Center(
-              child: ElevatedButton(
-                onPressed: () => Navigator.pop(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
-                  foregroundColor: Colors.white,
-                  padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    if (onAdd != null) {
+                      onAdd!(product);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Ajouté au panier')),
+                      );
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                  ),
+                  child: const Text('Ajouter au panier'),
                 ),
-                child: Text(
-                  'Retour',
-                  style: TextStyle(fontSize: 16),
+                SizedBox(width: 12),
+                OutlinedButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Retour'),
                 ),
-              ),
+              ],
             ),
           ],
         ),
